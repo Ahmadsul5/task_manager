@@ -1,0 +1,382 @@
+/* ====================================================
+   تنسيقات صفحة الطالب - تُحمّل بعد dashboard.css
+   ==================================================== */
+
+/* الشريط العلوي */
+.topbar-date {
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+/* بطاقة الملف الشخصي */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 240px;
+}
+
+.profile-info h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.profile-info ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px 20px;
+}
+
+.profile-info li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-info li span {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* مخطط الحضور */
+.donut-att {
+    background: conic-gradient(var(--brand) 0 92%, #e0a526 92% 96%, var(--danger) 96% 100%);
+}
+
+.c4 {
+    background: var(--danger);
+}
+
+/* الدرجات */
+.subjects {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.subject-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.subject-head b {
+    color: var(--brand);
+}
+
+.progress {
+    height: 10px;
+    border-radius: 99px;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.progress i {
+    display: block;
+    height: 100%;
+    width: var(--p);
+    background: var(--brand);
+    border-radius: 99px;
+}
+
+/* الواجبات */
+.homework {
+    display: flex;
+    flex-direction: column;
+}
+
+.homework li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.homework li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.homework li:first-child {
+    padding-top: 0;
+}
+
+.homework li div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.homework small {
+    color: var(--muted);
+}
+
+
+.profile-value {
+    background: #f1f5f9;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    margin: 0;
+}
+
+
+/* ====================================================
+   صفحة الحضور والغياب - لوحة الطالب
+   ==================================================== */
+
+/* الصفحة */
+.attendance-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* عنوان الصفحة */
+.attendance-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.attendance-page .page-header h1 {
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.attendance-page .page-header p {
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+/* بطاقات الإحصائيات */
+.attendance-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.attendance-stats .stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .035);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.attendance-stats .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
+}
+
+.stat-info p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+
+.stat-info h2 {
+    font-size: 1.8rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* أيقونات الإحصائيات */
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.present-icon {
+    background: #e8f7ee;
+    color: #16a05d;
+}
+
+.absent-icon {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
+.rate-icon {
+    background: #edf2ff;
+    color: var(--brand);
+}
+
+/* بطاقة الجدول */
+.attendance-table-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .035);
+}
+
+/* رأس الجدول */
+.attendance-table-card .table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.attendance-table-card .table-header h2 {
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.attendance-table-card .table-header span {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* استجابة الجدول */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* الجدول */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.attendance-table thead {
+    background: var(--bg);
+}
+
+.attendance-table th {
+    padding: 15px;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.attendance-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: .92rem;
+}
+
+.attendance-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.attendance-table tbody tr {
+    transition: background .2s;
+}
+
+.attendance-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* شارات الحالة */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 75px;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.status-badge.present {
+    background: #e8f7ee;
+    color: #159957;
+}
+
+.status-badge.absent {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
+/* لا توجد سجلات */
+.attendance-table .empty-message {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+/* الشاشات المتوسطة */
+@media (max-width: 900px) {
+    .attendance-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* الهواتف */
+@media (max-width: 600px) {
+    .attendance-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-stats .stat-card {
+        padding: 18px;
+    }
+
+    .attendance-table-card {
+        padding: 15px;
+    }
+
+    .attendance-page .page-header h1 {
+        font-size: 1.25rem;
+    }
+}
+
+.student-profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #e5e7eb;
+}
+
+.student-profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+

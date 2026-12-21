@@ -1,0 +1,1 @@
+            <footer class="footer">جميع الحقوق محفوظة &copy; 2026 · لوحة المدير</footer>
