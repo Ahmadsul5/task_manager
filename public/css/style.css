@@ -1,3 +1,13 @@
+:root {
+  --ink: #102a2e;
+  --muted: #5d7275;
+  --brand: #0f5c4d;
+  --brand-dark: #0a4347;
+  --accent: #f2b544;
+  --field: #f1f6f5;
+  --page: #dfeae8;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,32 +16,74 @@
 
 body {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #1e3a5f, #37a79e);
-  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
-  color: #1f2933;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--page);
+  font-family: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
 }
 
 .login {
   width: 100%;
-  max-width: 400px;
-  padding: 36px 32px;
-  background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  padding: 12px;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -25px rgba(10, 67, 71, 0.35);
+}
+
+/* اللوحة الجانبية */
+.panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 32px;
+  border-radius: 20px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.panel p {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.panel span {
+  color: #cfe5e3;
+  max-width: 26ch;
+}
+
+/* قوس زخرفي */
+.panel::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  translate: -50% 0;
+  width: 150px;
+  height: 210px;
+  border-radius: 999px 999px 0 0;
+  background: var(--accent);
+  box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.14), 0 0 0 48px rgba(255, 255, 255, 0.07);
+}
+
+.content {
+  padding: 48px 44px;
 }
 
 h1 {
-  font-size: 1.6rem;
-  margin-bottom: 6px;
+  font-size: 1.75rem;
 }
 
 .subtitle {
-  color: #6b7280;
-  font-size: 0.95rem;
+  color: var(--muted);
   margin-bottom: 28px;
 }
 
@@ -43,42 +95,53 @@ h1 {
   display: block;
   margin-bottom: 6px;
   font-size: 0.9rem;
-  font-weight: bold;
+  font-weight: 500;
 }
 
 .field input {
   width: 100%;
-  padding: 11px 14px;
-  border: 1px solid #cbd2d9;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-family: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  padding: 13px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  text-align: right;
+  transition: border-color 0.2s, background 0.2s;
 }
 
 .field input:focus {
   outline: none;
-  border-color: #3b6ea5;
-  box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.25);
+  border-color: var(--brand);
+  background: #fff;
 }
 
 .row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
-  font-size: 0.88rem;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
 }
 
 .remember {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   cursor: pointer;
 }
 
+.remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand);
+}
+
 a {
-  color: #2b5a8c;
+  color: var(--brand);
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -89,43 +152,67 @@ a:focus-visible {
 
 button {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   border: none;
-  border-radius: 8px;
-  background: #2b5a8c;
-  color: #ffffff;
-  font-size: 1rem;
-  font-family: inherit;
-  font-weight: bold;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 button:hover {
-  background: #1e4570;
+  background: var(--brand-dark);
 }
 
 button:focus-visible {
-  outline: 3px solid rgba(59, 110, 165, 0.45);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .signup {
-  margin-top: 22px;
+  margin-top: 24px;
   text-align: center;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--muted);
 }
+
 .error-msg {
-    background-color: #FEE2E2;
-    color: #991B1B;
-    border: 1px solid #FECACA;
-    padding: 12px 15px;
-    border-radius: 8px;
-    margin-bottom: 15px;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #991b1b;
 }
-@media (max-width: 420px) {
+
+/* الموبايل */
+@media (max-width: 720px) {
+  body {
+    padding: 14px;
+  }
+
   .login {
-    padding: 28px 20px;
+    max-width: 440px;
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+
+  .panel p {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+
+  .panel::after {
+    display: none;
+  }
+
+  .content {
+    padding: 28px 14px 18px;
   }
 }

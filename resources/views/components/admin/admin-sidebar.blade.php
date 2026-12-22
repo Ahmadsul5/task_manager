@@ -8,7 +8,7 @@
             <a href="/student-list"  class="{{ request()->is('student-list') ? 'active' : '' }}">إدارة الطلاب</a>
             <a href="/classes"       class="{{ request()->is('classes') ? 'active' : '' }}">الصفوف والشعب</a>
             <a href="/admin-attendance"    class="{{ request()->is('admin-attendance') ? 'active' : '' }}">الحضور والغياب</a>
-            <a href="/exams"         class="{{ request()->is('exams') ? 'active' : '' }}">الاختبارات والدرجات</a>
+            <a href="/add-exams"         class="{{ request()->is('add-exams') ? 'active' : '' }}">الاختبارات والدرجات</a>
             <a href="/fees"          class="{{ request()->is('fees') ? 'active' : '' }}">الرسوم المالية</a>
             <a href="/reports"       class="{{ request()->is('reports') ? 'active' : '' }}">التقارير</a>
             <a href="/settings"      class="{{ request()->is('settings') ? 'active' : '' }}">الإعدادات</a>

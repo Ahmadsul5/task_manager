@@ -118,8 +118,7 @@
         <option value="الثامن" {{ old('class') == 'الثامن' ? 'selected' : '' }}>الثامن</option>
         <option value="التاسع" {{ old('class') == 'التاسع' ? 'selected' : '' }}>التاسع</option>
         <option value="العاشر" {{ old('class') == 'العاشر' ? 'selected' : '' }}>العاشر</option>
-        <option value="الحادي عشر" {{ old('class') == 'الحادي عشر' ? 'selected' : '' }}>الحادي عشر</option>
-        <option value="الثاني عشر" {{ old('class') == 'الثاني عشر' ? 'selected' : '' }}>الثاني عشر</option>
+
     </select>
 
     @error('class')

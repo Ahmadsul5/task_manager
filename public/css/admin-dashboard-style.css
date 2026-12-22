@@ -444,9 +444,17 @@ ul {
     color: var(--muted);
 }
 
-.c1 { background: var(--brand); }
-.c2 { background: #4aa896; }
-.c3 { background: #b7ddd5; }
+.c1 {
+    background: var(--brand);
+}
+
+.c2 {
+    background: #4aa896;
+}
+
+.c3 {
+    background: #b7ddd5;
+}
 
 /* ========== الجدول ========== */
 .table-wrap {
@@ -485,9 +493,20 @@ tbody tr:hover {
     font-weight: 600;
 }
 
-.badge.ok { background: var(--ok-bg); color: var(--ok); }
-.badge.wait { background: var(--warn-bg); color: var(--warn); }
-.badge.off { background: var(--danger-bg); color: var(--danger); }
+.badge.ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+}
+
+.badge.wait {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.badge.off {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
 
 /* ========== النشاطات ========== */
 .timeline {
@@ -534,9 +553,20 @@ tbody tr:hover {
     border-right: 4px solid;
 }
 
-.alert.warn { background: var(--warn-bg); color: var(--warn); }
-.alert.info { background: var(--info-bg); color: var(--info); }
-.alert.danger { background: var(--danger-bg); color: var(--danger); }
+.alert.warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.alert.info {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.alert.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
 
 /* ========== الأحداث ========== */
 .events {
@@ -581,6 +611,7 @@ tbody tr:hover {
 
 /* ========== الشاشات الصغيرة ========== */
 @media (max-width: 980px) {
+
     .grid-2,
     .grid-2.wide-left {
         grid-template-columns: 1fr;
@@ -629,144 +660,144 @@ tbody tr:hover {
     }
 }
 
-        /* تنسيق الفورم ليتوافق مع لوحة المدير */
-        .form-card {
-            max-width: 560px;
-        }
+/* تنسيق الفورم ليتوافق مع لوحة المدير */
+.form-card {
+    max-width: 560px;
+}
 
-        .form-card .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 18px;
-        }
+.form-card .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
 
-        .form-card label {
-            font-weight: 600;
-            font-size: 14px;
-        }
+.form-card label {
+    font-weight: 600;
+    font-size: 14px;
+}
 
-        .form-card input {
-            padding: 10px 12px;
-            border: 1px solid #d9dde3;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            background: #fff;
-            color: inherit;
-        }
+.form-card input {
+    padding: 10px 12px;
+    border: 1px solid #d9dde3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: inherit;
+}
 
-        .form-card input:focus {
-            outline: none;
-            border-color: #4f7cff;
-            box-shadow: 0 0 0 3px rgba(79, 124, 255, .15);
-        }
+.form-card input:focus {
+    outline: none;
+    border-color: #4f7cff;
+    box-shadow: 0 0 0 3px rgba(79, 124, 255, .15);
+}
 
-        .form-card .error {
-            color: #d93025;
-            font-size: 13px;
-            margin: 0;
-        }
+.form-card .error {
+    color: #d93025;
+    font-size: 13px;
+    margin: 0;
+}
 
-        .form-card .submit-btn {
-            padding: 10px 22px;
-            border: 0;
-            border-radius: 8px;
-            background: #4f7cff;
-            color: #fff;
-            font-family: inherit;
-            font-size: 15px;
-            cursor: pointer;
-        }
+.form-card .submit-btn {
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #4f7cff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
 
-        .form-card .submit-btn:hover {
-            opacity: .9;
-        }
+.form-card .submit-btn:hover {
+    opacity: .9;
+}
 
-        .success-msg {
-            background: #e6f4ea;
-            color: #1e7a3c;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
+.success-msg {
+    background: #e6f4ea;
+    color: #1e7a3c;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
 
-        /* تنسيق صفحة الحضور ليتوافق مع لوحة المدير */
-        .att-card input,
-        .att-card select {
-            padding: 10px 12px;
-            border: 1px solid #d9dde3;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            background: #fff;
-            color: inherit;
-        }
+/* تنسيق صفحة الحضور ليتوافق مع لوحة المدير */
+.att-card input,
+.att-card select {
+    padding: 10px 12px;
+    border: 1px solid #d9dde3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: inherit;
+}
 
-        .att-card input:focus,
-        .att-card select:focus {
-            outline: none;
-            border-color: #4f7cff;
-            box-shadow: 0 0 0 3px rgba(79, 124, 255, .15);
-        }
+.att-card input:focus,
+.att-card select:focus {
+    outline: none;
+    border-color: #4f7cff;
+    box-shadow: 0 0 0 3px rgba(79, 124, 255, .15);
+}
 
-        .att-date {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
+.att-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
 
-        .att-date label {
-            font-weight: 600;
-            font-size: 14px;
-        }
+.att-date label {
+    font-weight: 600;
+    font-size: 14px;
+}
 
-        .att-table select {
-            min-width: 120px;
-        }
+.att-table select {
+    min-width: 120px;
+}
 
-        .att-actions {
-            margin-top: 18px;
-        }
+.att-actions {
+    margin-top: 18px;
+}
 
-        .submit-btn {
-            padding: 10px 22px;
-            border: 0;
-            border-radius: 8px;
-            background: #4f7cff;
-            color: #fff;
-            font-family: inherit;
-            font-size: 15px;
-            cursor: pointer;
-        }
+.submit-btn {
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #4f7cff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
 
-        .submit-btn:hover {
-            opacity: .9;
-        }
+.submit-btn:hover {
+    opacity: .9;
+}
 
-        .success-msg {
-            background: #e6f4ea;
-            color: #1e7a3c;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
+.success-msg {
+    background: #e6f4ea;
+    color: #1e7a3c;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
 
-        .error-msg {
-            background: #fce8e6;
-            color: #d93025;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
+.error-msg {
+    background: #fce8e6;
+    color: #d93025;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
 
-        .error-msg p {
-            margin: 2px 0;
-        }
+.error-msg p {
+    margin: 2px 0;
+}
 
 
 /* Profile Picture Upload */
@@ -871,6 +902,7 @@ label[for="profile_picture"] {
     font-size: 13px;
     margin-top: 7px;
 }
+
 .edit-btn {
     display: inline-block;
     padding: 8px 16px;
@@ -976,4 +1008,47 @@ label[for="profile_picture"] {
 
 .students-table tbody tr:last-child td {
     border-bottom: none;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.fields input,
+.fields select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+}
+
+.fields .submit-btn {
+    justify-self: start;
+    align-self: end;
+    background: var(--brand);
+}
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.row-actions button {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
 }

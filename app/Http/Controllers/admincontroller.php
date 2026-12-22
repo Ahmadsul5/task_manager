@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\Student;
 use App\Models\Admin; 
 use App\Models\Attendance;
-
+use App\models\Exam;
 
 
 class admincontroller extends Controller
@@ -175,5 +175,36 @@ public function adminClasses (){
 return view ('admin.classes' ,compact('admin', "students", "groups"));
 }
 
+public function exams (){
+    $admin = Admin::find(session('user_id'));
+
+    return view('admin/exams' ,compact ('admin'));
+}
+
+public function storeExams(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'class' => 'required|string|max:255',
+        'section' => 'required|string|max:255',
+        'subject' => 'required|string|max:255',
+        'date' => 'required|date',
+        'max-grade' => 'required|integer|min:1|max:1000',
+    ]);
+
+    Exam::create([
+            'name' => $validated['name'],
+            'class' => $validated['class'],
+            'section' => $validated['section'],
+            'subject' => $validated['subject'],
+            'date' => $validated['date'],
+            'max-grade' => $validated['max-grade'],
+        ]);
+
+    return redirect()->back()->with('success', 'تم إضافة الامتحان بنجاح');
+
+
+
+}
 
 }

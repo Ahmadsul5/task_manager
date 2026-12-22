@@ -37,6 +37,8 @@ Route::middleware(['user.type:admin'])->group(function () {
     Route::get('/admin-attendance', [AttendanceController::class, 'studentAttendance']);
     Route::post('/admin-attendance', [AttendanceController::class, 'storeattendance']);
     Route::get('/classes', [admincontroller::class, 'adminClasses']);
+    Route::get('/add-exams', [admincontroller::class,'exams']);
+    Route::post('/add-exams', [admincontroller::class,'storeExams']);
 });
 
 
