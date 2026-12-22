@@ -198,7 +198,7 @@ public function storeExams(Request $request)
             'section' => $validated['section'],
             'subject' => $validated['subject'],
             'date' => $validated['date'],
-            'max-grade' => $validated['max-grade'],
+            'max_grade' => $validated['max-grade'],
         ]);
 
     return redirect()->back()->with('success', 'تم إضافة الامتحان بنجاح');

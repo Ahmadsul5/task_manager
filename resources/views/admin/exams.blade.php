@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('content')
@@ -12,19 +11,19 @@
     <section class="card">
         <h2 class="card-title">إضافة اختبار</h2>
 
-@if ($errors->any())
-    <div class="error-message">
-        @foreach ($errors->all() as $error)
+        @if ($errors->any())
+        <div class="error-message">
+            @foreach ($errors->all() as $error)
             <p>{{ $error }}</p>
-        @endforeach
-    </div>
-@endif
+            @endforeach
+        </div>
+        @endif
 
-@if (session('success'))
-    <div class="success-msg">
-        {{ session('success') }}
-    </div>
-@endif
+        @if (session('success'))
+        <div class="success-msg">
+            {{ session('success') }}
+        </div>
+        @endif
 
         <form class="fields" action="/add-exams" method="POST">
 
@@ -80,13 +79,13 @@
             </label>
 
             <label>الدرجة العظمى
-            <input
-                type="number"
-                name="max-grade"
-                value="100"
-                min="1"
-                max="1000"
-                required>
+                <input
+                    type="number"
+                    name="max-grade"
+                    value="100"
+                    min="1"
+                    max="100"
+                    required>
             </label>
 
             <button type="submit" class="submit-btn">

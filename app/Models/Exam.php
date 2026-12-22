@@ -12,7 +12,7 @@ protected $fillable = [
     'section',
     'subject',
     'date',
-    'max-grade',
+    'max_grade',
     'is_published',
 ];
 }

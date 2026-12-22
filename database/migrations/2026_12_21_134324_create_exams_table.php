@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('section');
             $table->string('subject');
             $table->date('date');
-            $table->unsignedInteger('max-grade');
+            $table->unsignedInteger('max_grade');
             $table->boolean('is_published')->default(false);
             $table->timestamps();
         });
