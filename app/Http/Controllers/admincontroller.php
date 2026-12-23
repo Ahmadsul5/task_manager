@@ -23,6 +23,8 @@ public function adminDashboard()
     $students = Student::latest()->get();
     $admin = Admin::find(session('user_id'));
     $todayStudents = Student::whereDate('created_at', today())->count();
+    $examescount = Exam::count();
+    $examsUnPublishedCount = Exam::where('is_published', false)->count();
 
 $attendancePercentage = Student::count() > 0
     ? round(
@@ -33,7 +35,7 @@ $attendancePercentage = Student::count() > 0
     )
     : 0;
 
-    return view('admin.dashboard', compact('students', 'admin', 'todayStudents','attendancePercentage'));
+    return view('admin.dashboard', compact('students', 'admin', 'todayStudents','attendancePercentage', 'examescount', 'examsUnPublishedCount'));
 }
 
 
@@ -177,8 +179,9 @@ return view ('admin.classes' ,compact('admin', "students", "groups"));
 
 public function exams (){
     $admin = Admin::find(session('user_id'));
+    $exams = Exam::latest()->get();
 
-    return view('admin/exams' ,compact ('admin'));
+    return view('admin/exams' ,compact ('admin','exams'));
 }
 
 public function storeExams(Request $request)
@@ -189,7 +192,7 @@ public function storeExams(Request $request)
         'section' => 'required|string|max:255',
         'subject' => 'required|string|max:255',
         'date' => 'required|date',
-        'max-grade' => 'required|integer|min:1|max:1000',
+        'max_grade' => 'required|integer|min:1|max:1000',
     ]);
 
     Exam::create([
@@ -198,13 +201,56 @@ public function storeExams(Request $request)
             'section' => $validated['section'],
             'subject' => $validated['subject'],
             'date' => $validated['date'],
-            'max_grade' => $validated['max-grade'],
+            'max_grade' => $validated['max_grade'],
         ]);
 
     return redirect()->back()->with('success', 'تم إضافة الامتحان بنجاح');
-
-
-
 }
+
+
+    public function publishExam($id)
+    {
+        $exam = Exam::findOrFail($id);
+        $exam->is_published = !$exam->is_published; // Toggle the published status
+
+        
+        $exam->save();  
+        
+        return redirect()->back()->with('success-1', 'تم نشر الامتحان بنجاح');
+        
+}
+
+    public function destroyExam($id)
+    {
+        $exam = Exam::findOrFail($id);
+        $exam->delete();
+
+        return redirect()->back()->with('success-1', 'تم حذف الامتحان بنجاح');
+    }
+
+    public function editExam($id)
+    {
+        $exam = Exam::findOrFail($id);
+        $admin = Admin::find(session('user_id'));
+
+        return view('admin.edit-exam', compact('exam', 'admin'));
+    }
+
+    public function updateExam(Request $request, $id)
+    {
+        $exam = Exam::findOrFail($id);
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'class' => 'required|string|max:255',
+            'section' => 'required|string|max:255',
+            'subject' => 'required|string|max:255',
+            'date' => 'required|date',
+            'max_grade' => 'required|integer|min:1|max:1000',
+        ]);
+
+        $exam->update($validated);
+
+        return redirect()->back()->with('success-1', 'تم تحديث بيانات الامتحان بنجاح');
+    }
 
 }

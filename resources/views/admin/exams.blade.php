@@ -32,16 +32,16 @@
             <label>الصف
                 <select name="class" required>
                     <option value="">اختر الصف</option>
-                    <option value="الصف الاول">الصف الأول</option>
-                    <option value="الصف الثاني">الصف الثاني</option>
-                    <option value="الصف الثالث">الصف الثالث</option>
-                    <option value="الصف الرابع">الصف الرابع</option>
-                    <option value="الصف الخامس">الصف الخامس</option>
-                    <option value="الصف السادس">الصف السادس</option>
-                    <option value="الصف السابع">الصف السابع</option>
-                    <option value="الصف الثامن">الصف الثامن</option>
-                    <option value="الصف التاسع">الصف التاسع</option>
-                    <option value="الصف العاشر">الصف العاشر</option>
+                    <option value="الاول">الاول</option>
+                    <option value="الثاني">الثاني</option>
+                    <option value="الثالث">الثالث</option>
+                    <option value="الرابع">الرابع</option>
+                    <option value="الخامس">الخامس</option>
+                    <option value="السادس">السادس</option>
+                    <option value="السابع">السابع</option>
+                    <option value="الثامن">الثامن</option>
+                    <option value="التاسع">التاسع</option>
+                    <option value="العاشر">العاشر</option>
                 </select>
             </label>
 
@@ -81,7 +81,7 @@
             <label>الدرجة العظمى
                 <input
                     type="number"
-                    name="max-grade"
+                    name="max_grade"
                     value="100"
                     min="1"
                     max="100"
@@ -100,78 +100,83 @@
     <section class="card">
 
         <h2 class="card-title">الاختبارات الموجودة</h2>
+        @if (session('success-1'))
+        <div class="success-msg">
+            {{ session('success-1') }}
+        </div>
+        @endif
 
         <div class="table-wrap">
 
             <table>
                 <thead>
                     <tr>
-                        <th>الاختبار</th>
-                        <th>المادة</th>
                         <th>الصف</th>
                         <th>الشعبة</th>
+                        <th>المادة</th>
+                        <th>اسم الاختبار</th>
                         <th>التاريخ</th>
                         <th>الدرجة العظمى</th>
-                        <th>إجراء</th>
+                        <th>الحالة</th>
+                        <th>نشر</th>
+                        <th>حذف</th>
+                        <th>تعديل</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
+                    @forelse ($exams as $exam)
                     <tr>
-                        <td>اختبار قصير</td>
-                        <td>الرياضيات</td>
-                        <td>الصف التاسع</td>
-                        <td>1</td>
-                        <td>2026-12-24</td>
-                        <td>100</td>
+                        <td> {{$exam->class}}</td>
+                        <td> {{$exam->section}}</td>
+                        <td> {{$exam->subject}}</td>
+                        <td> {{$exam->name}}</td>
+                        <td> {{$exam->date}}</td>
+                        <td> {{$exam->max_grade}}</td>
                         <td>
-                            <div class="row-actions">
-                                <button type="button" class="edit-btn">تعديل</button>
-                                <button type="button" class="delete-btn">حذف</button>
-                            </div>
+                            <span class="{{ $exam->is_published ? 'status-published' : 'status-unpublished' }}">
+                                {{ $exam->is_published ? 'منشور' : 'غير منشور' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <form action="/exam/{{ $exam->id }}/publish" method="POST">
+                                @csrf
+                                <button type="submit" class="publish-btn">
+                                    {{ $exam->is_published ? 'إلغاء النشر' : 'نشر الاختبار' }}
+                                </button>
+                            </form>
+                        </td>
+
+                        <td>
+                            <form action="/exam/{{ $exam->id }}" method="POST"
+                                onsubmit="return confirm('هل أنت متأكد من حذف هذا الاختبار؟')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="delete-btn">
+                                    حذف
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="/exam/{{ $exam->id }}/edit" class="edit-btn">
+                                تعديل
+                            </a>
                         </td>
                     </tr>
-
+                    @empty
                     <tr>
-                        <td>اختبار شهري</td>
-                        <td>العلوم</td>
-                        <td>الصف السادس</td>
-                        <td>2</td>
-                        <td>2026-12-28</td>
-                        <td>100</td>
-                        <td>
-                            <div class="row-actions">
-                                <button type="button" class="edit-btn">تعديل</button>
-                                <button type="button" class="delete-btn">حذف</button>
-                            </div>
-                        </td>
+                        <td colspan="10">لا توجد اختبارات حالياً.</td>
                     </tr>
-
-                    <tr>
-                        <td>اختبار قصير</td>
-                        <td>اللغة العربية</td>
-                        <td>الصف الثالث</td>
-                        <td>1</td>
-                        <td>2027-01-04</td>
-                        <td>100</td>
-                        <td>
-                            <div class="row-actions">
-                                <button type="button" class="edit-btn">تعديل</button>
-                                <button type="button" class="delete-btn">حذف</button>
-                            </div>
-                        </td>
-                    </tr>
-
+                    @endforelse
                 </tbody>
             </table>
-
         </div>
     </section>
 
 
     <!-- القسم الثالث: درجات الطلاب -->
-    <section class="card">
+    <!-- <section class="card">
 
         <h2 class="card-title">درجات الطلاب</h2>
 
@@ -236,7 +241,7 @@
             </table>
 
         </div>
-    </section>
+    </section> -->
 
 </main>
 

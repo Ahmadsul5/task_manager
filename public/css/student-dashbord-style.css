@@ -378,5 +378,11 @@
     object-position: center;
     display: block;
 }
-
+.exams-card{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .035);
+}
 

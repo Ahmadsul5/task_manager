@@ -20,9 +20,9 @@
                     <strong class="stat-value">{{$attendancePercentage}}%</strong>
                 </div>
                 <div class="stat">
-                    <span class="stat-label">الرسوم المتأخرة</span>
-                    <strong class="stat-value">27</strong>
-                    <span class="stat-note down">طالب لم يسدد</span>
+                    <span class="stat-label">عدد الاختبارات</span>
+                    <strong class="stat-value">{{ $examescount }}</strong>
+                    <span class="stat-note down">غير منشورة: {{ $examsUnPublishedCount }}</span>
                 </div>
             </section>
 

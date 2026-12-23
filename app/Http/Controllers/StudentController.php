@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Student;
+use App\Models\Exam;
 
 class StudentController extends Controller
 {
@@ -51,7 +52,13 @@ class StudentController extends Controller
     public function studentexams()
     {
         $student_info = Student::find(session('user_id'));
-        return view('student.student-exams', compact('student_info'));
+        $exams = Exam::where('class', $student_info->class)
+        ->where('section', $student_info->section)
+        ->where('is_published',true)
+        ->orderBy('date')
+        ->get();
+        
+        return view('student.student-exams', compact('student_info', 'exams'));
     }
 
     public function studentfees()

@@ -39,6 +39,11 @@ Route::middleware(['user.type:admin'])->group(function () {
     Route::get('/classes', [admincontroller::class, 'adminClasses']);
     Route::get('/add-exams', [admincontroller::class,'exams']);
     Route::post('/add-exams', [admincontroller::class,'storeExams']);
+    Route::post('/exam/{id}/publish', [admincontroller::class, 'publishExam']);
+    Route::delete('/exam/{id}', [admincontroller::class, 'destroyExam']);
+    
+    Route::get('/exam/{id}/edit', [admincontroller::class, 'editExam']);
+    Route::put('/exam/{id}', [admincontroller::class, 'updateExam']);
 });
 
 

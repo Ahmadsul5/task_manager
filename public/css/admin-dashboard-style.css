@@ -1052,3 +1052,39 @@ label[for="profile_picture"] {
     font-family: inherit;
     cursor: pointer;
 }
+.publish-btn {
+    background-color: #198754;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.publish-btn:hover {
+    background-color: #146c43;
+}
+
+/* حالة الاختبار المنشور */
+.status-published {
+    display: inline-block;
+    background-color: #d1e7dd;
+    color: #0f5132;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* حالة الاختبار غير المنشور */
+.status-unpublished {
+    display: inline-block;
+    background-color: #f8d7da;
+    color: #842029;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
